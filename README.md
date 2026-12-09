@@ -124,7 +124,7 @@ python -m unittest discover -s tests -v
 | `src/assembler.py` | Разбор чисел, строк и программы |
 | `src/machine_code.py` | Кодирование, декодирование и вывод байтов |
 | `src/interpreter.py` | Последовательное выполнение и запись CSV |
-| `src/__main__.py` | Команды `assemble` и `run` |
+| `src/main.py` | Команды `assemble` и `run` |
 
 История Git содержит по одному коммиту на каждый из пяти этапов.
 Коммит этапа 1 показывает поля с флагом `--test`. Начиная с этапа 2
