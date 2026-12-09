@@ -15,7 +15,8 @@ class AssemblerTests(unittest.TestCase):
         """Каждая команда даёт поля, указанные в задании."""
         source = (EXAMPLES / "spec.asm").read_text(encoding="utf-8")
         fields = list(map(format_fields, parse_program(source)))
-        self.assertEqual(fields, ["A=2, B=262", "A=4", "A=6, B=349", "A=7, B=926"])
+        expected = ["A=2, B=262", "A=4", "A=6, B=349", "A=7, B=926"]
+        self.assertEqual(fields, expected)
 
     def test_comments_and_number_bases(self):
         """Пробелы, регистр мнемоник, комментарии и системы счисления."""

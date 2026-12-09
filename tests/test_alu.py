@@ -22,4 +22,5 @@ class AluTests(unittest.TestCase):
     def test_or_with_unwritten_cell(self):
         """Незаписанная ячейка даёт нулевой второй операнд."""
         source = "LDI 32\nOR 524287\nSTORE 1"
-        self.assertEqual(execute(encode_program(parse_program(source))), {1: 32})
+        memory = execute(encode_program(parse_program(source)))
+        self.assertEqual(memory, {1: 32})

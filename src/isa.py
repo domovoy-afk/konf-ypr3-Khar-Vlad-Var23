@@ -54,5 +54,6 @@ def make_instruction(spec, operand):
     else:
         limit = 1 << spec.operand_bits
         if operand is None or operand not in range(limit):
-            raise ValueError(f"{spec.mnemonic}: допустимы числа от 0 до {limit-1}")
+            message = f"{spec.mnemonic}: допустимы числа от 0 до {limit - 1}"
+            raise ValueError(message)
     return Instruction(spec.opcode, operand)

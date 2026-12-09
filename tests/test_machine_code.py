@@ -18,7 +18,8 @@ class MachineCodeTests(unittest.TestCase):
         code = encode_program(parse_program(source))
         expected = ("0x32, 0x08, 0x00", "0x04, 0x00, 0x00",
                     "0xEE, 0x0A, 0x00", "0xF7, 0x1C, 0x00")
-        self.assertEqual(code, bytes.fromhex("32 08 00 04 00 00 EE 0A 00 F7 1C 00"))
+        expected_bytes = bytes.fromhex("32 08 00 04 00 00 EE 0A 00 F7 1C 00")
+        self.assertEqual(code, expected_bytes)
         self.assertEqual(format_bytes(code).splitlines(), list(expected))
 
     def test_maximum_operands(self):

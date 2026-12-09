@@ -8,7 +8,7 @@ NUMBER = re.compile(r"(?:[0-9]+|0[xX][0-9a-fA-F]+|0[bB][01]+)")
 
 
 def parse_number(text):
-    """Прочитать целое число в десятичном, шестнадцатеричном или двоичном виде."""
+    """Прочитать целое число в одной из трёх систем счисления."""
     if not NUMBER.fullmatch(text):
         raise ValueError(f"недопустимое целое число: {text!r}")
     if text.startswith(("0x", "0X", "0b", "0B")):
