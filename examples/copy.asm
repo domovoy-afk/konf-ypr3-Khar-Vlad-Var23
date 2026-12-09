@@ -1,0 +1,18 @@
+; Исходный массив в ячейках 10–12.
+LDI 5
+STORE 10
+LDI 0
+STORE 11
+LDI 511
+STORE 12
+
+; Копия в ячейках 20–22.
+LDI 10
+LOAD
+STORE 20
+LDI 11
+LOAD
+STORE 21
+LDI 12
+LOAD
+STORE 22
