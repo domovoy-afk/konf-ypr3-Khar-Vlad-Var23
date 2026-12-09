@@ -64,3 +64,20 @@ address,value
 21,0
 22,511
 ```
+
+
+## Побитовое ИЛИ
+
+`OR адрес` меняет аккумулятор, сохраняя значение ячейки-операнда.
+Программа `or.asm` вычисляет `42 | 48 = 58` и записывает ответ в ячейку 31.
+
+```powershell
+python -m src assemble examples/or.asm or.bin
+python -m src run or.bin or.csv 30 31
+```
+
+```csv
+address,value
+30,48
+31,58
+```

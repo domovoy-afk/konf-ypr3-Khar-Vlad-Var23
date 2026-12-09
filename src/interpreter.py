@@ -29,7 +29,9 @@ def execute_instruction(instruction, accumulator, memory):
         case Opcode.STORE:
             memory[instruction.operand] = accumulator
             return accumulator
-    raise ValueError(f"операция {instruction.opcode.name} ещё не реализована")
+        case Opcode.OR:
+            return accumulator | memory.get(instruction.operand, 0)
+    raise ValueError(f"неизвестная операция: {instruction.opcode}")
 
 
 def write_dump(path, memory, start, end):
