@@ -1,5 +1,3 @@
-"""Проверки выполнения двоичных программ."""
-
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,30 +16,24 @@ def execute_example(name):
 
 
 class InterpreterTests(unittest.TestCase):
-    """Функциональные проверки памяти и диагностики."""
-
     def test_copy_array(self):
-        """Копия совпадает с исходным массивом."""
         memory = execute_example("copy.asm")
         values = (5, 0, 511)
         self.assertEqual(tuple(memory[i] for i in range(10, 13)), values)
         self.assertEqual(tuple(memory[i] for i in range(20, 23)), values)
 
     def test_default_value_and_high_address(self):
-        """Пустая ячейка даёт ноль, максимальный адрес доступен."""
         source = "LDI 120\nLOAD\nSTORE 0\nLDI 511\nSTORE 524287"
         memory = execute(encode_program(parse_program(source)))
         self.assertEqual(memory, {0: 0, 524287: 511})
 
     def test_csv(self):
-        """Дамп содержит обе границы и нули в незаписанных ячейках."""
         with TemporaryDirectory() as directory:
             path = Path(directory) / "dump.csv"
             write_dump(path, {2: 511}, 1, 2)
             self.assertEqual(path.read_bytes(), b"address,value\n1,0\n2,511\n")
 
     def test_invalid_range(self):
-        """Диапазон должен быть упорядочен и лежать внутри памяти."""
         with TemporaryDirectory() as directory:
             path = Path(directory) / "dump.csv"
             for start, end in ((-1, 0), (2, 1), (0, 524288)):

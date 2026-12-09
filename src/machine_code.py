@@ -1,5 +1,3 @@
-"""Кодирование и чтение трёхбайтовых машинных команд."""
-
 from .isa import BY_MNEMONIC, make_instruction
 
 WORD_BYTES = 3

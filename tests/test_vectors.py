@@ -1,5 +1,3 @@
-"""Проверка трёх программ через CLI и их CSV-дампов."""
-
 import subprocess
 import sys
 import unittest
@@ -25,10 +23,7 @@ def run_cli(*args):
 
 
 class VectorTests(unittest.TestCase):
-    """Запись результата поверх исходного вектора."""
-
     def test_three_vector_dumps(self):
-        """Каждый CSV содержит семь ожидаемых значений по исходным адресам."""
         with TemporaryDirectory() as directory:
             binary = str(Path(directory) / "vector.bin")
             dump = Path(directory) / "vector.csv"

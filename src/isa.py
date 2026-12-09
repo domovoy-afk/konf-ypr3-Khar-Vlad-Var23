@@ -1,12 +1,8 @@
-"""Описание системы команд УВМ варианта 23."""
-
 from dataclasses import dataclass
 from enum import IntEnum
 
 
 class Opcode(IntEnum):
-    """Коды операций из поля A."""
-
     LDI = 2
     LOAD = 4
     STORE = 6
@@ -20,8 +16,6 @@ ADDRESS_LIMIT = 1 << ADDRESS_BITS
 
 @dataclass(frozen=True)
 class CommandSpec:
-    """Мнемоника, код операции и ширина поля B."""
-
     mnemonic: str
     opcode: Opcode
     operand_bits: int

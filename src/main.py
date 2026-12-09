@@ -1,5 +1,3 @@
-"""Интерфейс командной строки ассемблера и интерпретатора."""
-
 import argparse
 from pathlib import Path
 

@@ -1,5 +1,3 @@
-"""Разбор исходного текста в последовательность полей A и B."""
-
 import re
 
 from .isa import BY_MNEMONIC, Instruction, make_instruction

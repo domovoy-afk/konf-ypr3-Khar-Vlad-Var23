@@ -1,5 +1,3 @@
-"""Выполнение команд УВМ и экспорт выбранного диапазона памяти."""
-
 import csv
 
 from .isa import ADDRESS_LIMIT, Opcode
